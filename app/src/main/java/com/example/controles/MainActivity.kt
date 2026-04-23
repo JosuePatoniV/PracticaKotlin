@@ -49,6 +49,9 @@ class MainActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
 
     }
+    class MainViewModel: ViewModel(){
+        var contador: Int=0
 
+    }
 
 }
