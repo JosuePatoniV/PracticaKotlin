@@ -8,9 +8,17 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.example.controles.databinding.ActivityMainBinding
 const val CONTADOR_KEY="contador_key"
+
+class MainViewModel(private val savedStateHandle: SavedStateHandle): ViewModel(){
+    var contador: Int
+        get() = savedStateHandle.get<Int>(CONTADOR_KEY)?:0
+        set(value)=savedStateHandle.set(CONTADOR_KEY,value)
+
+}
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -47,10 +55,6 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putInt(CONTADOR_KEY,contador)
         super.onSaveInstanceState(outState)
-
-    }
-    class MainViewModel: ViewModel(){
-        var contador: Int=0
 
     }
 
